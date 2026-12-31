@@ -86,7 +86,7 @@ font-family:inherit;font-size:1rem;cursor:pointer;transition:transform .25s}
 @media(prefers-reduced-motion:reduce){#sec-ny .nyhearts i{animation-duration:.01s;opacity:0}}
 @media(min-width:720px){#sec-ny .nycard{min-height:440px}#sec-ny .nycopy{top:64px}}
 
-#sec-ny.ny-full{margin-top:0;margin-inline:calc(50% - 50vw)}
+#sec-ny.ny-full{margin:0;padding:0;width:100%;max-width:none;overflow-x:clip}
 #sec-ny.ny-full .nycard{min-height:100vh;min-height:100svh;border-radius:0;border:0;box-shadow:none}
 #sec-ny.ny-full .nycopy{top:15vh}
 #sec-ny.ny-full .nybtn{bottom:calc(30px + env(safe-area-inset-bottom,0px))}
@@ -208,8 +208,6 @@ Error generating stack: `+i.message+`
 </div>
 
 <div class="view" id="home">
-<main>
-
 <section class="sec ny-full" id="sec-ny" aria-label="كارت رأس السنة">
     <div class="nycard" id="nyCard">
       <canvas id="nyCanvas" aria-hidden="true"></canvas>
@@ -224,6 +222,9 @@ Error generating stack: `+i.message+`
       <div class="nyhearts" id="nyHearts" aria-hidden="true"></div>
     </div>
   </section>
+<main>
+
+
 
 
 <header class="hero" id="hero">
