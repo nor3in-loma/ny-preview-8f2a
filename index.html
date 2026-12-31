@@ -4818,7 +4818,7 @@ var n=0,iv=setInterval(function(){
       sparks.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,ci:ci,life:0,max:40+Math.random()*26,r:1.3+Math.random()*1.9});}
     sparks.push({x:x,y:y,vx:0,vy:0,ci:3,life:0,max:6,r:3.4});}
   function launchRocket(tx,ty,ci){
-    var ry=ty===undefined?H*(.10+Math.random()*.26):Math.max(H*.06,Math.min(H*.46,ty));
+    var ry=ty===undefined?H*(.055+Math.random()*.085):Math.max(H*.06,Math.min(H*.46,ty));
     rockets.push({x:tx===undefined?W*(.12+Math.random()*.76):Math.max(10,Math.min(W-10,tx)),y:H+6,ty:ry,left:32+Math.floor(Math.random()*10),ci:ci===undefined?Math.floor(Math.random()*COLS.length):ci});}
   var wordPts=null;
   function buildWord(){var off=document.createElement('canvas');off.width=260;off.height=110;var x=off.getContext('2d');
