@@ -112,6 +112,10 @@ font-family:inherit;font-size:1rem;cursor:pointer;transition:transform .25s}
 #sec-ny .nylHead{margin:0 0 10px;font-size:14px;font-weight:900;color:#8c1224}
 #sec-ny .nylIn{margin:0;font-size:14px;line-height:1.9;font-weight:700;white-space:pre-line}
 #sec-ny .nylX{position:absolute;top:8px;inset-inline-end:8px;width:28px;height:28px;border:0;border-radius:999px;background:rgba(92,26,36,.10);color:#8c1224;font-size:13px;cursor:pointer;font-family:inherit}
+#sec-ny .nylOv{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:rgba(12,2,6,.62);backdrop-filter:blur(3px);padding:16px}
+#sec-ny .nylOv[hidden]{display:none}
+#sec-ny .nylCard{position:relative;width:min(94%,380px);max-height:84vh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:20px;padding:20px 16px 18px;background:linear-gradient(180deg,#fff8e6,#ffeccd);color:#4a2410;box-shadow:0 24px 60px rgba(0,0,0,.6);text-align:center;font-size:14px}
+#sec-ny .nylClose{position:absolute;top:8px;inset-inline-start:8px;width:28px;height:28px;border:0;border-radius:999px;background:rgba(92,26,36,.10);color:#8c1224;font-size:13px;cursor:pointer;font-family:inherit}
 #sec-ny.ny-full{margin:0;padding:0;width:100%;max-width:none;overflow-x:clip}
 #sec-ny.ny-full .nycard{min-height:100vh;min-height:100svh;border-radius:0;border:0;box-shadow:none}
 #sec-ny.ny-full .nycopy{top:14vh}
@@ -246,6 +250,12 @@ Error generating stack: `+i.message+`
         <div class="nyrule" aria-hidden="true"><span>♥</span></div>
       </div>
       <div class="nytoast" id="nyToast" role="status"></div>
+      <div class="nylOv" id="nyLetterOv" hidden>
+        <div class="nylCard" role="dialog" aria-label="رسالة رأس السنة">
+          <button class="nylClose" id="nyLetterX" type="button" aria-label="إغلاق">✕</button>
+          <div class="nylBody" id="nyLetterBody"></div>
+        </div>
+      </div>
 
       <div class="nyhearts" id="nyHearts" aria-hidden="true"></div>
     </div>
@@ -3737,7 +3747,9 @@ function seededOrder(n,seed){var a=[],i;for(i=0;i<n;i++)a.push(i);var s=seed>>>0
 var specialDailyClock=new Intl.DateTimeFormat("sv-SE",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"});
 function specialDailyActive(now){return specialDailyClock.format(now)==="2026-12-17";}
 var NY_LETTER="<div style=\"margin:0 0 14px;padding:15px 14px 13px;border-radius:18px;background:linear-gradient(180deg,#fff7e2,#ffeac4);border:1px solid rgba(196,144,60,.38);box-shadow:0 10px 22px rgba(140,90,20,.13),inset 0 1px 0 rgba(255,255,255,.7);text-align:center\"><div style=\"font-size:19px;line-height:1;margin-bottom:9px\">🌙</div><p style=\"margin:0;font-weight:800;line-height:2;font-size:15px;color:#5c3a12\">قومي صلي في نهاية سنة ٢٠٢٦‏، وصلي في بداية ٢٠٢٧‏، علشان تكون ٢٠٢٦ نهيناها بصلاة، و٢٠٢٧‏ بدأناها بصلاة</p></div><div style=\"display:flex;align-items:center;gap:10px;margin:2px 0 14px\"><span style=\"flex:1;height:1px;background:linear-gradient(90deg,rgba(196,144,60,0),rgba(196,144,60,.55),rgba(196,144,60,0))\"></span><span style=\"color:#c9a24a;font-size:13px\">♥</span><span style=\"flex:1;height:1px;background:linear-gradient(90deg,rgba(196,144,60,0),rgba(196,144,60,.55),rgba(196,144,60,0))\"></span></div><p style=\"font-family:Georgia,serif;font-style:italic;font-size:22px;margin:0 0 14px;text-align:center;color:#8a5a1e\">my fav person</p><p style=\"margin:0 0 14px;line-height:2\">سنة جديدة بتبدأ وبجد عايز أقولك إن أنا مبسوط إننا سوا، وبوجودك دايماً ونفضل نعيش مع بعض تفاصيل كتير حلوة ونعمل ذكريات أحلى من كل اللي فات. ❤️</p><p style=\"margin:0 0 14px;line-height:2\">يمكن مش عارف السنة دي مخبيلنا إيه بس عارف إني عايز أعيشها معاكي، وأكون سبب دايماً في ضحكتك، وأفضل دايماً معاكي</p><p style=\"margin:0 0 14px;line-height:2\">كل سنة وإنتي أحلى حاجة حصلتلي وكل سنة وإنتي أقرب شخص ليا</p><p style=\"margin:0 0 14px;line-height:2\">يا رب تكون سنة حلوة وتتحققي كل اللي نفسك فيه وتكون فيها سوا وأقرب لبعض من أي وقت فات</p><p style=\"margin:0;line-height:2\">بحبك أوي ويا رب كل السنين الجاية نبداها دايماً وإحنا سوا. ❤️</p>";
-function nyForced(){return /[?&]ny=1(&|$)/.test(location.search);}
+function nySim(){return /\/ny-preview/.test(location.pathname)||/[?&]sim=1(&|$)/.test(location.search);}
+function nyForced(){return nySim()||/[?&]ny=1(&|$)/.test(location.search);}
+window.NY_LETTER_HTML=NY_LETTER;window.nySim=nySim;
 function nyDayActive(now){return nyForced()||specialDailyClock.format(now)==="2027-01-01";}
 function dailyCardKey(){return dayIdx()+":"+specialDailyActive(Date.now())+":"+nyDayActive(Date.now());}
 function drawDailyCard(){
@@ -4997,7 +5009,18 @@ var n=0,iv=setInterval(function(){
     if(sc>=0&&sc<180&&shownYear!==n.getFullYear()){shownYear=n.getFullYear();startShow(40000)}
   });
   var rt=null;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){build();ybuild()},180)});
+  var simNY=(typeof window.nySim==='function')&&window.nySim();
   checkMidnight();peerCheck();setInterval(peerCheck,8000);
+  if(simNY){startShow(45000);setInterval(function(){if(!document.hidden)startShow(22000)},50000);}
+  function showLetter(){var ov=document.getElementById('nyLetterOv'),bd=document.getElementById('nyLetterBody');
+    if(!ov||!bd||!window.NY_LETTER_HTML)return;bd.innerHTML=window.NY_LETTER_HTML;ov.hidden=false;}
+  var lx2=document.getElementById('nyLetterX');
+  if(lx2)lx2.addEventListener('click',function(e){e.stopPropagation();document.getElementById('nyLetterOv').hidden=true});
+  var lov=document.getElementById('nyLetterOv');
+  if(lov)lov.addEventListener('click',function(e){if(e.target===lov)lov.hidden=true});
+  (function(){var n=new Date();
+    var isNY=simNY||(n.getMonth()===0&&n.getDate()===1&&n.getHours()<12);
+    if(isNY)setTimeout(showLetter,1400);})();
   function ptrAt(e){var r=c.getBoundingClientRect();var x=(e.touches&&e.touches[0]?e.touches[0].clientX:e.clientX)-r.left,y=(e.touches&&e.touches[0]?e.touches[0].clientY:e.clientY)-r.top;ptr.x=x;ptr.y=y;ptr.t=Date.now();return{x:x,y:y}}
   card.addEventListener('pointermove',function(e){ptrAt(e)},{passive:true});
   card.addEventListener('touchmove',function(e){ptrAt(e)},{passive:true});
