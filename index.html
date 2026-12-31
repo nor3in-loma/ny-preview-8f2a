@@ -351,6 +351,24 @@ Error generating stack: `+i.message+`
     </div>
   </section>
 
+  <section class="sec" id="sec-clip6">
+    <style>
+    #sec-clip6 .lyr{margin-top:12px;padding:12px 10px;border:1px solid #a47ac272;border-radius:17px;background:var(--card,rgba(150,98,184,.13));max-height:232px;overflow-y:auto;text-align:center;line-height:1.85;font-size:1rem}
+    #sec-clip6 .lyr div{padding:5px 8px;border-radius:11px;opacity:.42;transition:opacity .25s,background .25s,transform .25s;cursor:pointer}
+    #sec-clip6 .lyr div.on{opacity:1;background:#bb7dec2e;font-weight:700;transform:scale(1.03)}
+    #sec-clip6 .lyr div.past{opacity:.26}
+    </style>
+    <div class="player on" id="clip6Player">
+      <audio id="clip6Audio" src="song-kol-sana.m4a?v=1" preload="metadata"></audio>
+      <div class="pb">
+        <button class="pp" id="clip6Play" type="button" aria-label="تشغيل أو إيقاف">▶</button>
+        <div class="pm"><div class="pt">كل سنة ♥️</div><div class="ps" id="clip6Stat">اضغط للتشغيل</div><div class="bar" id="clip6Bar" style="cursor:pointer"><i id="clip6Fill"></i></div></div>
+        <div class="disc">🎧</div>
+      </div>
+    </div>
+    <div class="lyr" id="clip6Lyr" dir="rtl" aria-label="كلمات الأغنية"></div>
+  </section>
+
   <section class="sec" id="sec-dhikr">
     <h2>🕌 أذكار وقرآن</h2>
     <style>.nl-rm{margin:12px 0;padding:15px;border:1px solid #a47ac272;border-radius:17px;background:var(--card,rgba(150,98,184,.13));text-align:right}.nl-rm h3{margin:0 0 9px;font-size:1.06rem}.nl-rm p{margin:8px 0 0;font-size:.83rem;line-height:1.55}.nl-rm-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid #a47ac24a}.nl-rm-info{flex:1;min-width:0;line-height:1.4}.nl-rm-info span{display:block;font-size:.72rem;opacity:.85}.nl-rm button{border:1px solid #a47ac279;border-radius:9px;padding:7px 10px;color:inherit;background:#bb7dec24;font:inherit;font-size:.8rem;cursor:pointer}.nl-rm-hide{min-width:34px}.nl-rm button:focus-visible{outline:2px solid #e7a8ef;outline-offset:2px}</style>
@@ -3995,6 +4013,7 @@ var n=0,iv=setInterval(function(){
 <link rel="stylesheet" href="mushaf.css"><script src="clip.js"></script>
 <script src="clip2.js?v=10"></script>
 <script src="clip3.js"></script>
+<script src="clip6.js"></script>
 <script src="song4.js"></script>
 <link rel="stylesheet" href="ludo.css?v=13"><script src="ludo-sfx.js?v=4"></script>
 <script src="ludo.js?v=27"></script>
