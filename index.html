@@ -239,7 +239,6 @@ Error generating stack: `+i.message+`
       <canvas id="nyCanvas" aria-hidden="true"></canvas>
       <div class="nyveil" aria-hidden="true"></div>
       <div class="nyglow" aria-hidden="true"></div>
-      <button class="nymute" id="nyMute" type="button" aria-label="الصوت">🔈</button>
       <div class="nycopy">
         <p class="nyeyebrow"><i>✦</i><span>سنة جديدة</span><i>✦</i></p>
         <canvas id="nyYear" role="img" aria-label="2027"></canvas>
@@ -4800,16 +4799,9 @@ var n=0,iv=setInterval(function(){
     x.fillStyle=q;x.fillRect(0,0,48,48);SPR[i]=s;return s}
   /* ---------- sound ---------- */
   var AC=null,noiseBuf=null,muted=(function(){try{return localStorage.getItem('nyMute')==='1'}catch(e){return false}})();
-  function ac(){if(muted)return null;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null}if(AC&&AC.state==='suspended')try{AC.resume()}catch(e){}return AC}
-  function nbuf(a){if(noiseBuf)return noiseBuf;var n=Math.floor(a.sampleRate*.5),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);
-    for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,1.5);noiseBuf=b;return b}
-  function crackle(v){var a=ac();if(!a)return;try{var s=a.createBufferSource();s.buffer=nbuf(a);var bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2400;bp.Q.value=.8;
-    var hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=900;var gn=a.createGain();var t=a.currentTime;
-    gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(v||.16,t+.012);gn.gain.exponentialRampToValueAtTime(.0008,t+.45);
-    s.connect(bp);bp.connect(hp);hp.connect(gn);gn.connect(a.destination);s.start(t);s.stop(t+.5)}catch(e){}}
-  function popSnd(){var a=ac();if(!a)return;try{var o=a.createOscillator(),gn=a.createGain(),t=a.currentTime;o.type='sine';
-    o.frequency.setValueAtTime(720,t);o.frequency.exponentialRampToValueAtTime(180,t+.15);
-    gn.gain.setValueAtTime(.14,t);gn.gain.exponentialRampToValueAtTime(.0005,t+.19);o.connect(gn);gn.connect(a.destination);o.start(t);o.stop(t+.2)}catch(e){}}
+  function ac(){return null}
+  function crackle(){}
+  function popSnd(){}
   /* ---------- fireworks ---------- */
   var rockets=[],sparks=[],wordP=[],showEnd=0,nextAmb=0,nextShow=0,shownYear=0,showTimer=0,ambCount=0;
   function burst(x,y,ci){
@@ -4990,11 +4982,11 @@ var n=0,iv=setInterval(function(){
   function frame(t){if(!start)start=t;var ms=t-start;var f=Math.min(3,Math.max(.2,(t-(tPrev||t-16))/16.7));tPrev=t;
     var dt=t-(frame.lt||t);frame.lt=t;
     if(dt>26){slow++;if(slow>40&&quality>0.5){quality=.55;sparkCap=300;snowInit()}}else if(dt<18&&slow>0)slow--;
-    draw(ms);snowStep(f,ms);balloonsStep(f,ms);fwStep(f,ms);ydraw(ms);
+    draw(ms);snowStep(f,ms);fwStep(f,ms);ydraw(ms);
     raf=requestAnimationFrame(frame)}
   function play(){if(running)return;running=true;start=0;tPrev=0;frame.lt=0;raf=requestAnimationFrame(frame)}
   function stop(){running=false;if(raf)cancelAnimationFrame(raf);raf=0}
-  build();ybuild();balloonsInit();snowInit();
+  build();ybuild();snowInit();
   var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if(es[i].isIntersecting&&!document.hidden){play();return}}stop()},{threshold:.1}):null;
   if(io)io.observe(card);else play();
   document.addEventListener('visibilitychange',function(){
@@ -5004,7 +4996,7 @@ var n=0,iv=setInterval(function(){
     var n=new Date(),j=new Date(n.getFullYear(),0,1,0,0,0,0),sc=(n-j)/1000;
     if(sc>=0&&sc<180&&shownYear!==n.getFullYear()){shownYear=n.getFullYear();startShow(40000)}
   });
-  var rt=null;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){build();ybuild();balloonsInit()},180)});
+  var rt=null;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){build();ybuild()},180)});
   checkMidnight();peerCheck();setInterval(peerCheck,8000);
   function ptrAt(e){var r=c.getBoundingClientRect();var x=(e.touches&&e.touches[0]?e.touches[0].clientX:e.clientX)-r.left,y=(e.touches&&e.touches[0]?e.touches[0].clientY:e.clientY)-r.top;ptr.x=x;ptr.y=y;ptr.t=Date.now();return{x:x,y:y}}
   card.addEventListener('pointermove',function(e){ptrAt(e)},{passive:true});
@@ -5015,8 +5007,6 @@ var n=0,iv=setInterval(function(){
   function burstHearts(){if(!hs)return;for(var i=0;i<10;i++){(function(el){el.textContent=i%3===0?'✨':(i%2?'♥️':'💛');el.style.left=(16+Math.random()*68)+'%';el.style.bottom=(8+Math.random()*20)+'%';el.style.animationDelay=(Math.random()*.18).toFixed(2)+'s';el.style.fontSize=(14+Math.random()*12)+'px';hs.appendChild(el);setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},1900)})(document.createElement('i'))}}
   function poke(){burstHearts();li=(li+1)%lines.length;if(sub){sub.style.opacity='0';setTimeout(function(){sub.textContent=lines[li];sub.style.opacity=''},180)}}
   if(btn)btn.addEventListener('click',function(e){e.stopPropagation();poke();ac()});
-  var muteBtn=document.getElementById('nyMute');
-  if(muteBtn){muteBtn.textContent=muted?'🔇':'🔈';muteBtn.addEventListener('click',function(e){e.stopPropagation();muted=!muted;try{localStorage.setItem('nyMute',muted?'1':'0')}catch(x){}muteBtn.textContent=muted?'🔇':'🔈';if(!muted)ac()});}
   var lb=document.getElementById('nyLetterBtn');
   if(lb)lb.addEventListener('click',function(e){e.stopPropagation();if(nyInfo().arrived)letterOpen();else toast('الرسالة دي مقفولة.. تفتح 12 بالليل 🕛')});
   var lx=document.getElementById('nylX');if(lx)lx.addEventListener('click',function(e){e.stopPropagation();letterClose()});
@@ -5026,8 +5016,6 @@ var n=0,iv=setInterval(function(){
     var p=ptrAt(e),hit=false;
     for(var i=0;i<gifts.length;i++){var gt=gifts[i];
       if(p.x>gt.x-8&&p.x<gt.x+gt.w+10&&p.y>gt.y-10&&p.y<gt.y+gt.h+8){openGift(gt);hit=true;break}}
-    if(!hit)for(var b=0;b<balloons.length;b++){var bl=balloons[b],dx=p.x-bl.x,dy=p.y-bl.y;
-      if(dx*dx+dy*dy<(bl.r*1.35)*(bl.r*1.35)){openBalloon(bl);hit=true;break}}
     if(!hit){launchRocket(p.x,p.y);crackle(.16)}
     poke();
   });
