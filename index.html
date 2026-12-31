@@ -5026,10 +5026,7 @@ var n=0,iv=setInterval(function(){
   if(lx2)lx2.addEventListener('click',function(e){e.stopPropagation();document.getElementById('nyLetterOv').hidden=true});
   var lov=document.getElementById('nyLetterOv');
   if(lov)lov.addEventListener('click',function(e){if(e.target===lov)lov.hidden=true});
-  (function(){var isNY=simNY||nyToday; if(!isNY)return;
-    var seen=false; try{seen=localStorage.getItem('nySeen3')==='1'}catch(e){}
-    if(seen)return;
-    setTimeout(function(){showLetter();try{localStorage.setItem('nySeen3','1')}catch(e){}},1400);})();
+  /* no auto popup: the new year message lives in رسالتك النهارده */
   function ptrAt(e){var r=c.getBoundingClientRect();var x=(e.touches&&e.touches[0]?e.touches[0].clientX:e.clientX)-r.left,y=(e.touches&&e.touches[0]?e.touches[0].clientY:e.clientY)-r.top;ptr.x=x;ptr.y=y;ptr.t=Date.now();return{x:x,y:y}}
   card.addEventListener('pointermove',function(e){ptrAt(e)},{passive:true});
   card.addEventListener('touchmove',function(e){ptrAt(e)},{passive:true});
