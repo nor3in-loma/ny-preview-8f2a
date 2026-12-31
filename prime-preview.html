@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#150b33">
+<title>N ❤️ E</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#150b33; --bg2:#2a1470; --bg3:#3b1d86;
+  --pink:#ff6fa5; --pink2:#ff9ec3; --acc:#9a5bff; --gold:#f6c177;
+  --text:#f8f4ff; --mute:#c3b3e2;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;background:var(--bg1)}
+body{
+  margin:0;height:100vh;height:100dvh;overflow:hidden;color:var(--text);
+  font-family:"Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(120% 55% at 50% -12%, #5325b8 0%, rgba(83,37,184,0) 62%),
+    radial-gradient(85% 45% at 104% 2%, rgba(255,111,165,.30), rgba(255,111,165,0) 62%),
+    radial-gradient(80% 42% at -6% 102%, rgba(154,91,255,.38), rgba(154,91,255,0) 66%),
+    linear-gradient(180deg,var(--bg1) 0%, var(--bg2) 56%, var(--bg3) 100%);
+  background-color:var(--bg1);
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.aur{position:absolute;border-radius:50%;filter:blur(42px);opacity:.5;will-change:transform}
+.a1{width:300px;height:300px;top:-90px;right:-70px;background:radial-gradient(circle,rgba(255,111,165,.55),rgba(255,111,165,0) 70%);animation:drift1 22s ease-in-out infinite alternate}
+.a2{width:320px;height:320px;bottom:-110px;left:-90px;background:radial-gradient(circle,rgba(154,91,255,.55),rgba(154,91,255,0) 70%);animation:drift2 26s ease-in-out infinite alternate}
+.a3{width:240px;height:240px;top:38%;left:52%;background:radial-gradient(circle,rgba(246,193,119,.22),rgba(246,193,119,0) 70%);animation:drift1 30s ease-in-out infinite alternate-reverse}
+@keyframes drift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-22px,26px,0) scale(1.12)}}
+@keyframes drift2{from{transform:translate3d(0,0,0) scale(1.06)}to{transform:translate3d(26px,-18px,0) scale(.96)}}
+#stars{position:absolute;inset:0}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.7);animation:tw 4.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.55}50%{opacity:.10}}
+.shoot{position:absolute;top:7%;right:-14%;width:120px;height:2px;border-radius:2px;opacity:0;
+  background:linear-gradient(270deg,#fff,rgba(255,255,255,0));transform:rotate(-28deg);animation:shoot 9s 2.4s infinite}
+.shoot.s2{top:26%;width:86px;animation-delay:6.4s;animation-duration:11s}
+@keyframes shoot{0%{opacity:0;transform:translate3d(0,0,0) rotate(-28deg)}2%{opacity:.95}12%{opacity:0;transform:translate3d(-118vw,62vw,0) rotate(-28deg)}100%{opacity:0}}
+.noise{position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.55'/></svg>")}
+
+main{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:18px 16px 16px;max-width:460px;margin:0 auto}
+header{display:flex;flex-direction:column;align-items:center;flex:none}
+@property --ringA{syntax:'<angle>';inherits:false;initial-value:0deg}
+.eyebrow-ring{position:relative;display:inline-block;padding:7px 20px;border-radius:999px;
+  box-shadow:inset 0 0 0 1px rgba(246,193,119,.16)}
+.eyebrow-ring:before{content:"";position:absolute;inset:0;border-radius:999px;padding:1px;pointer-events:none;
+  background:conic-gradient(from var(--ringA),
+    rgba(246,193,119,0) 0deg, rgba(246,193,119,.95) 34deg, rgba(255,158,195,.95) 78deg,
+    rgba(154,91,255,.55) 120deg, rgba(246,193,119,0) 190deg, rgba(246,193,119,0) 360deg);
+  -webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
+  -webkit-mask-composite:xor;mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
+  mask-composite:exclude;animation:ringSpin 7s linear infinite;opacity:1}
+.eyebrow-ring:after{content:"";position:absolute;inset:-4px;border-radius:999px;pointer-events:none;opacity:.5;
+  background:radial-gradient(60% 120% at 50% 50%,rgba(246,193,119,.16),rgba(255,111,165,.08) 55%,transparent 75%)}
+@keyframes ringSpin{to{--ringA:360deg}}
+.eyebrow{direction:ltr;margin:0;font:italic 600 21px/1 "Playfair Display",Georgia,serif;letter-spacing:.01em;
+  background:linear-gradient(96deg,#ffe6c9,#f6c177 45%,#ff9ec3 78%,#ffe6c9);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 16px rgba(246,193,119,.35))}
+.greet{margin:11px 0 0;padding:7px 16px;border-radius:999px;font-weight:700;font-size:13.5px;color:#fff;
+  border:1px solid rgba(255,158,195,.45);
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:0 8px 22px rgba(10,4,30,.45),inset 0 1px 0 rgba(255,255,255,.16)}
+.stage{position:relative;flex:1 1 auto;width:100%;min-height:170px;max-height:330px;margin:8px 0}
+.stage:before{content:"";position:absolute;inset:-6% -4%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(154,91,255,.20),rgba(255,111,165,.10) 45%,rgba(246,193,119,.05) 68%,transparent 80%)}
+#field{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+.dots{display:flex;gap:7px;flex:none;margin-top:2px}
+.dots b{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.22);transition:width .3s,background .3s}
+.dots b.on{width:18px;border-radius:4px;background:linear-gradient(90deg,var(--pink2),var(--gold))}
+.mono{margin:13px 0 0;direction:ltr;display:flex;align-items:center;justify-content:center;gap:11px;flex:none;
+  font:italic 600 52px/1 "Playfair Display",Georgia,serif;
+  background:linear-gradient(100deg,#ffd9a8 0%,#fff 30%,#ff9ec3 62%,#f6c177 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 20px rgba(255,111,165,.35));animation:sheen 2s .4s ease-out both}
+@keyframes sheen{from{background-position:120% 0}to{background-position:0 0}}
+.mono .h{-webkit-text-fill-color:initial;font-size:.52em;filter:drop-shadow(0 0 14px rgba(255,111,165,.9))}
+.line{margin:9px 0 0;font-size:12.5px;color:var(--mute);text-align:center;flex:none}
+/* buttons copied 1:1 from the live site (.chips) */
+.chips{width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px;flex:none}
+.chips button{appearance:none;border:1px solid rgba(255,111,165,.35);background:#ffffff0a;color:var(--pink2);
+  border-radius:999px;padding:6px 14px;min-height:40px;font:600 .85rem "Cairo",sans-serif;cursor:pointer;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s,transform .15s}
+.chips button:hover{background:#ff6fa524}
+.chips button:active{transform:scale(.95)}
+.chips button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* N and E inside the heart, pulsing with it */
+.heart-letters{position:absolute;left:50%;top:50%;display:flex;gap:15px;align-items:center;pointer-events:none;
+  opacity:0;transition:opacity .45s ease;will-change:transform,opacity;
+  font:italic 600 40px/1 "Playfair Display",Georgia,serif;
+  background:linear-gradient(100deg,#ffe3b3,#fff8e6 40%,#ffb6d2);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 14px rgba(255,158,195,.6))}
+.stage.heartMode .heart-letters{opacity:1;animation:letterBeat 1.31s ease-in-out infinite}
+@keyframes letterBeat{
+  0%,100%{transform:translate(-50%,-50%) scale(1)}
+  16%{transform:translate(-50%,-50%) scale(1.11)}
+  34%{transform:translate(-50%,-50%) scale(1.03)}
+  50%{transform:translate(-50%,-50%) scale(1.08)}
+}
+/* «بحبك» as a soft text layer once per cycle */
+.word{position:absolute;left:50%;top:50%;pointer-events:none;opacity:0;white-space:nowrap;
+  font:900 50px/1 "Cairo",sans-serif;
+  background:linear-gradient(100deg,#ffd9a8,#fff 34%,#ff9ec3 68%,#f6c177);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 24px rgba(255,111,165,.5))}
+.stage.wordMode .word{animation:wordIn 2.8s ease-out forwards}
+@keyframes wordIn{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.82)}
+  20%{opacity:.3;transform:translate(-50%,-50%) scale(.94)}
+  58%{opacity:.24;transform:translate(-50%,-50%) scale(1.05)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.13)}
+}
+/* short pink flash on every shape change */
+.flash{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:0;
+  background:radial-gradient(circle at 50% 40%,rgba(255,111,165,.42),rgba(255,111,165,0) 60%)}
+.flash.on{animation:flashOut .2s ease-out both}
+@keyframes flashOut{from{opacity:.5}to{opacity:0}}
+/* soft halo that breathes with the heart beat */
+.halo{position:absolute;left:50%;top:50%;width:86%;height:86%;pointer-events:none;opacity:0;
+  transform:translate(-50%,-50%) scale(.9);border-radius:50%;will-change:opacity,transform;
+  background:radial-gradient(closest-side,rgba(255,111,165,.34),rgba(154,91,255,.16) 50%,transparent 74%);
+  transition:opacity .7s ease}
+.halo.beat{opacity:.85;animation:haloPulse 1.31s ease-in-out infinite}
+@keyframes haloPulse{
+  0%,100%{transform:translate(-50%,-50%) scale(.9);opacity:.5}
+  16%{transform:translate(-50%,-50%) scale(1.03);opacity:.9}
+  34%{transform:translate(-50%,-50%) scale(.95);opacity:.6}
+  50%{transform:translate(-50%,-50%) scale(1);opacity:.82}
+  70%{transform:translate(-50%,-50%) scale(.92);opacity:.55}
+}
+@media (max-height:700px){
+  .eyebrow{font-size:19px}
+  .mono{font-size:44px;margin-top:10px}
+  .chips{margin-top:10px}
+  .chips button{min-height:36px;font-size:.8rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .shoot,.aur{animation:none!important}
+  .star{animation:none!important;opacity:.5}
+  .mono{animation:none!important;background-position:0 0}
+  .halo.beat{animation:none!important;opacity:.6}
+  .stage.heartMode .heart-letters{animation:none!important}
+  .eyebrow-ring:before{animation:none!important}
+  .stage.wordMode .word{animation:none!important;opacity:.4}
+  .flash.on{animation:none!important;opacity:0}
+  .dots b{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div>
+  <div id="stars"></div>
+  <i class="shoot s1"></i><i class="shoot s2"></i>
+  <div class="noise"></div>
+</div>
+<main>
+  <header>
+    <div class="eyebrow-ring"><p class="eyebrow">My soulmate</p></div>
+    <p class="greet" id="greet">🌤️ نهارك ورد يا قلبي ✨</p>
+  </header>
+  <div class="stage" id="stage">
+    <div class="halo" id="halo" aria-hidden="true"></div>
+    <div class="heart-letters" aria-hidden="true"><span>N</span><span>E</span></div>
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="word" id="word" aria-hidden="true">بحبك</div>
+  </div>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+  <div class="dots" id="dots" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
+  <h1 class="mono"><span>N</span><span class="h">❤️</span><span>E</span></h1>
+  <p class="line">يوم ما عرفنا بعض كان يوم ولادتي ❤️</p>
+  <nav class="chips" id="chips" aria-label="تنقل سريع"></nav>
+</main>
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- greeting by time of day ---------- */
+  var greetEl = document.getElementById("greet");
+  var hr = new Date().getHours();
+  greetEl.textContent = (hr >= 18 || hr < 4) ? "✨ مساك ورد يا قلبي 🌙"
+    : (hr < 11 ? "☀️ صباحك ورد يا قلبي ✨" : "🌤️ نهارك ورد يا قلبي ✨");
+
+  /* ---------- stars ---------- */
+  var sky = document.getElementById("stars"), frag = document.createDocumentFragment();
+  for (var s = 0; s < 64; s++) {
+    var st = document.createElement("i");
+    st.className = "star";
+    st.style.left = (Math.random() * 100).toFixed(2) + "%";
+    st.style.top = (Math.random() * 100).toFixed(2) + "%";
+    st.style.opacity = (0.22 + Math.random() * 0.55).toFixed(2);
+    st.style.animationDelay = (Math.random() * 4.6).toFixed(2) + "s";
+    st.style.transform = "scale(" + (0.7 + Math.random() * 0.9).toFixed(2) + ")";
+    frag.appendChild(st);
+  }
+  sky.appendChild(frag);
+
+  /* ---------- quick-nav chips: same labels, icons and order as index.html ---------- */
+  var chipsEl = document.getElementById("chips");
+  ["\u{1F54C} أذكار", "\u23F3 العدّاد", "\u{1F5D3}\uFE0F محطاتنا", "\u{1F382} ميلادنا",
+   "\u{1F48C} جوابات", "\u{1F4F8} صورنا", "\u{1F970} أسباب", "\u{1F4CA} حبي"].forEach(function (t) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = t;
+    chipsEl.appendChild(b);
+  });
+
+  /* ---------- canvas field ---------- */
+  var cv = document.getElementById("field");
+  var cx = cv.getContext("2d", { alpha: true });
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W = 0, H = 0, N = 0;
+  var PX, PY, VX, VY, PR, PH, SI, PA, BIG;
+  var shapes = [], cur = 0, running = false, raf = 0, timer = 0, last = 0;
+  var HEART = 0;                                  /* index of the heart shape */
+  var T = { on: false, t0: 0, next: 0 };          /* heart-beat transition state */
+  var tgt = null, tgtScale = 1;                   /* what the particles are chasing right now */
+  var ptr = { x: -9999, y: -9999, on: false };
+
+  /* ---------- colour system: violet -> purple -> magenta -> pink -> rose -> gold -> cream ---------- */
+  var STOPS = [
+    [150, 106, 255], [172, 100, 255], [198, 98, 252], [222, 104, 234],
+    [244, 108, 190], [255, 118, 168], [255, 150, 190], [255, 186, 196],
+    [255, 212, 176], [246, 193, 119], [255, 232, 190]
+  ];
+  var NS = 22, SPR = [];
+  function stopAt(t) {
+    if (t <= 0) t = 0; if (t >= 1) t = 1;
+    var p = t * (STOPS.length - 1), i = Math.floor(p), f = p - i;
+    var a = STOPS[i], b = STOPS[Math.min(i + 1, STOPS.length - 1)];
+    return [Math.round(a[0] + (b[0] - a[0]) * f),
+            Math.round(a[1] + (b[1] - a[1]) * f),
+            Math.round(a[2] + (b[2] - a[2]) * f)];
+  }
+  function makeSprite(rgb, hot) {
+    var S = 28, c = document.createElement("canvas");
+    c.width = S; c.height = S;
+    var g = c.getContext("2d");
+    var gr = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+    gr.addColorStop(0, "rgba(255,255,255," + (hot ? 1 : 0.92) + ")");
+    gr.addColorStop(0.16, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0.95)");
+    gr.addColorStop(0.42, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0.55)");
+    gr.addColorStop(0.74, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0.14)");
+    gr.addColorStop(1, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0)");
+    g.fillStyle = gr;
+    g.fillRect(0, 0, S, S);
+    return c;
+  }
+  for (var si = 0; si < NS; si++) SPR.push(makeSprite(stopAt(si / (NS - 1)), false));
+  SPR.push(makeSprite([255, 255, 255], true));
+  SPR.push(makeSprite([255, 232, 190], true));
+
+  /* ---------- geometry ---------- */
+  function size() {
+    var r = cv.getBoundingClientRect();
+    W = Math.max(1, r.width); H = Math.max(1, r.height);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (shapes.length) { layout(); recolor(); }
+  }
+
+  function layout() {
+    for (var i = 0; i < shapes.length; i++) {
+      var sh = shapes[i], a = 1e9, b = -1e9, c = 1e9, d = -1e9;
+      for (var j = 0; j < sh.x.length; j++) {
+        var x = sh.x[j], y = sh.y[j];
+        if (x < a) a = x; if (x > b) b = x;
+        if (y < c) c = y; if (y > d) d = y;
+      }
+      sh.minX = a; sh.maxX = b;
+      sh.cx = (a + b) / 2; sh.cy = (c + d) / 2;
+      sh.sc = Math.min(W * 0.9 / Math.max(b - a, 1), H * 0.9 / Math.max(d - c, 1)) * (sh.fit || 1);
+    }
+  }
+
+  function heartShape() {
+    var xs = new Float32Array(N), ys = new Float32Array(N);
+    for (var i = 0; i < N; i++) {
+      var t = Math.random() * 6.2832;
+      var edge = Math.random() < 0.64;
+      var q = edge ? 1 - Math.random() * 0.06 : 0.18 + Math.random() * 0.74;
+      xs[i] = 16 * Math.pow(Math.sin(t), 3) * q * 10;
+      ys[i] = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * q * 10;
+    }
+    return { x: xs, y: ys, beat: true };
+  }
+
+  function textShape(lines, rtl) {
+    var c = document.createElement("canvas"), w = 420, h = 240;
+    c.width = w; c.height = h;
+    var g = c.getContext("2d");
+    g.fillStyle = "#000";
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.direction = rtl ? "rtl" : "ltr";
+    for (var k = 0; k < lines.length; k++) {
+      var ln = lines[k], fs = ln.z;
+      g.font = ln.style + " " + fs + "px " + ln.font;
+      var wd = g.measureText(ln.t).width;
+      if (wd > w * 0.92) { fs = fs * w * 0.92 / wd; g.font = ln.style + " " + fs + "px " + ln.font; }
+      g.fillText(ln.t, w / 2, ln.y);
+    }
+    var data = g.getImageData(0, 0, w, h).data;
+    function solid(x, y) { return (x >= 0 && y >= 0 && x < w && y < h) ? data[(y * w + x) * 4 + 3] > 110 : false; }
+    /* every solid pixel becomes a point; edge pixels get a small extra weight so outlines stay crisp
+       while most of the points sit inside the strokes, so the word reads whole */
+    var pool = [];
+    for (var y = 0; y < h; y += 2) {
+      for (var x = 0; x < w; x += 2) {
+        if (!solid(x, y)) continue;
+        var px = x - w / 2, py = y - h / 2;
+        pool.push(px, py);
+        if (!solid(x - 2, y) || !solid(x + 2, y) || !solid(x, y - 2) || !solid(x, y + 2)) {
+          if (Math.random() < 0.35) pool.push(px, py);
+        }
+      }
+    }
+    var n = pool.length / 2;
+    if (n < 40) return heartShape();
+    /* even coverage: shuffle and take distinct points, so there are no clumps and no holes */
+    var order = new Int32Array(n);
+    for (var q = 0; q < n; q++) order[q] = q;
+    for (var q2 = n - 1; q2 > 0; q2--) {
+      var r = (Math.random() * (q2 + 1)) | 0, tm = order[q2]; order[q2] = order[r]; order[r] = tm;
+    }
+    var xs = new Float32Array(N), ys = new Float32Array(N);
+    for (var i = 0; i < N; i++) {
+      var o = order[i % n] * 2;
+      xs[i] = pool[o] + (Math.random() - 0.5) * 1.1;
+      ys[i] = pool[o + 1] + (Math.random() - 0.5) * 1.1;
+    }
+    return { x: xs, y: ys, beat: false };
+  }
+
+  /* ---------- colours follow the shape's left-to-right gradient ---------- */
+  function recolor() {
+    var sh = shapes[cur];
+    if (!sh) return;
+    var span = Math.max(1, sh.maxX - sh.minX);
+    for (var i = 0; i < N; i++) {
+      if (BIG[i]) {
+        SI[i] = NS + (Math.random() < 0.62 ? 0 : 1);
+      } else {
+        var t = (sh.x[i] - sh.minX) / span;
+        t = t * 0.94 + Math.random() * 0.06;
+        var idx = Math.round(t * (NS - 1));
+        if (Math.random() < 0.3) idx = Math.max(0, Math.min(NS - 1, idx + (Math.random() < 0.5 ? -1 : 1)));
+        SI[i] = idx;
+      }
+    }
+  }
+
+  function buildParticles(intro) {
+    PX = new Float32Array(N); PY = new Float32Array(N);
+    VX = new Float32Array(N); VY = new Float32Array(N);
+    PR = new Float32Array(N); PH = new Float32Array(N);
+    SI = new Uint8Array(N); PA = new Float32Array(N); BIG = new Uint8Array(N);
+    for (var i = 0; i < N; i++) {
+      if (intro) {
+        PX[i] = Math.random() * W;
+        PY[i] = H + 12 + Math.random() * H * 0.55;
+        VY[i] = -(1.0 + Math.random() * 3.2);
+        VX[i] = (Math.random() - 0.5) * 1.6;
+      } else {
+        PX[i] = Math.random() * W; PY[i] = Math.random() * H;
+      }
+      var big = Math.random() < 0.035;
+      BIG[i] = big ? 1 : 0;
+      PR[i] = big ? 2.1 + Math.random() * 1.5 : 0.6 + Math.random() * 0.95;
+      PH[i] = Math.random() * 6.2832;
+      PA[i] = big ? 0.6 + Math.random() * 0.4 : 0.5 + Math.random() * 0.42;
+    }
+  }
+
+  function build() {
+    var ITAL = "italic 600", PF = '"Playfair Display",Georgia,serif', AR = '"Cairo",sans-serif';
+    shapes = [
+      heartShape(),
+      textShape([{ t: "بحبك", style: "900", font: AR, z: 150, y: 122 }], true),
+      textShape([{ t: "N ❤ E", style: ITAL, font: PF, z: 120, y: 120 }], false),
+      textShape([{ t: "N", style: ITAL, font: PF, z: 140, y: 120 }], false),
+      textShape([{ t: "E", style: ITAL, font: PF, z: 140, y: 120 }], false)
+    ];
+    shapes[1].fit = 0.8;
+    buildParticles(true);
+    layout();
+    recolor();
+    paintDots();
+  }
+
+  function paintDots() {
+    var ds = document.querySelectorAll("#dots b");
+    for (var d = 0; d < ds.length; d++) ds[d].className = d === cur ? "on" : "";
+    var hl = document.getElementById("halo");
+    var heartOn = !!(shapes[cur] && shapes[cur].beat);
+    if (hl) hl.className = heartOn ? "halo beat" : "halo";
+    var st = document.getElementById("stage");
+    if (st) {
+      st.classList.toggle("heartMode", heartOn);
+      if (cur === 1 && !st.classList.contains("wordMode")) {
+        st.classList.remove("wordMode");
+        void st.offsetWidth;          /* restart the once-per-cycle text animation */
+        st.classList.add("wordMode");
+      } else if (cur !== 1) {
+        st.classList.remove("wordMode");
+      }
+    }
+  }
+
+  function flashNow() {
+    var f = document.getElementById("flash");
+    if (!f) return;
+    f.classList.remove("on");
+    void f.offsetWidth;
+    f.classList.add("on");
+  }
+
+  function scatter() {
+    for (var i = 0; i < N; i++) {
+      var a = Math.random() * 6.2832, f = 2 + Math.random() * 5;
+      VX[i] += Math.cos(a) * f; VY[i] += Math.sin(a) * f;
+    }
+  }
+
+  function go(n) {
+    if (!shapes.length) return;
+    cur = (n + shapes.length) % shapes.length;
+    recolor();
+    scatter();
+    paintDots();
+  }
+
+  /* one switch = gather into the heart (0.22s) -> one clear beat (0.18s) -> burst out to the new shape (0.25s) */
+  var GATHER = 0.22, BEAT = 0.18, BURST = 0.25;
+  function beginSwitch(n) {
+    if (!shapes.length) return;
+    if (T.on) {                       /* a stalled beat must never freeze the cycle */
+      T.on = false; tgt = null; tgtScale = 1;
+      cur = T.next; paintDots();
+    }
+    T.on = true; T.next = (n + shapes.length) % shapes.length;
+    T.t0 = last || (performance.now() / 1000);
+    var hl = document.getElementById("halo");
+    if (hl) hl.className = "halo beat";
+    var st = document.getElementById("stage");
+    if (st) { st.classList.remove("wordMode"); }
+  }
+  function driveSwitch(t) {
+    if (!T.on) return;
+    var e = t - T.t0;
+    if (e < GATHER) { tgt = shapes[HEART]; tgtScale = 1; }
+    else if (e < GATHER + BEAT) {
+      tgt = shapes[HEART];
+      tgtScale = 1 + 0.17 * Math.sin(Math.PI * ((e - GATHER) / BEAT));
+    } else if (e < GATHER + BEAT + BURST) {
+      if (cur !== T.next) { cur = T.next; paintDots(); flashNow(); }
+      tgt = shapes[cur]; tgtScale = 1;
+    } else {
+      T.on = false; tgt = null; tgtScale = 1;
+    }
+  }
+
+  function auto() {
+    clearInterval(timer);
+    timer = setInterval(function () { beginSwitch(cur + 1); }, 4800);
+  }
+
+  function step(k, time) {
+    var sh = tgt || shapes[cur], sx = sh.x, sy = sh.y, sc = sh.sc, ox = sh.cx, oy = sh.cy;
+    var beat = tgtScale;
+    if (sh.beat && !tgt) {
+      var b = Math.sin(time * 4.8);
+      if (b > 0) beat *= 1 + b * b * b * 0.045;
+    }
+    var oxc = W / 2, oyc = H / 2;
+    for (var i = 0; i < N; i++) {
+      var tx = oxc + (sx[i] - ox) * sc * beat;
+      var ty = oyc + (sy[i] - oy) * sc * beat + Math.sin(time * 1.3 + PH[i]) * 1.2;
+      VX[i] += (tx - PX[i]) * k;
+      VY[i] += (ty - PY[i]) * k;
+      if (ptr.on) {
+        var dx = PX[i] - ptr.x, dy = PY[i] - ptr.y, d2 = dx * dx + dy * dy;
+        if (d2 < 8000) {
+          var force = (1 - d2 / 8000) * 5.2, dist = Math.sqrt(d2) || 1;
+          VX[i] += dx / dist * force; VY[i] += dy / dist * force;
+        }
+      }
+      VX[i] *= 0.87; VY[i] *= 0.87;
+      PX[i] += VX[i]; PY[i] += VY[i];
+    }
+  }
+
+  function draw(time) {
+    cx.clearRect(0, 0, W, H);
+    cx.globalCompositeOperation = "lighter";
+    for (var i = 0; i < N; i++) {
+      var sp = SPR[SI[i]], d = PR[i] * 2.05;
+      var tw = BIG[i] ? 0.45 + 0.55 * Math.abs(Math.sin(time * 2.6 + PH[i]))
+                      : 0.74 + 0.26 * Math.sin(time * 1.9 + PH[i]);
+      cx.globalAlpha = PA[i] * tw;
+      cx.drawImage(sp, PX[i] - d, PY[i] - d, d * 2, d * 2);
+    }
+    cx.globalAlpha = 1;
+    cx.globalCompositeOperation = "source-over";
+  }
+
+  /* ---------- adaptive quality guard ---------- */
+  var fCount = 0, fAcc = 0, degraded = 0;
+  function degrade() {
+    degraded++;
+    N = Math.max(1200, Math.round(N * 0.72));
+    buildParticles();
+    recolor();
+  }
+
+  var introAt = 0;
+  function frame(now) {
+    if (!running) return;
+    var t = now / 1000;
+    if (!last) last = t;
+    var dt = Math.min(0.05, Math.max(0.001, t - last));
+    last = t;
+    if (!introAt) introAt = t;
+    driveSwitch(t);
+    var warm = Math.min(1, (t - introAt) / 0.85);
+    step(Math.min(0.13, 3.4 * dt) * 1.15 * (0.5 + 0.5 * warm), t);
+    draw(t);
+    fCount++; fAcc += dt;
+    if (fCount === 72) {
+      if (fAcc / fCount > 0.0215 && degraded < 1 && N > 1300) degrade();
+      fCount = 0; fAcc = 0;
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  function start() {
+    if (running || reduce) return;
+    running = true; last = 0;
+    raf = requestAnimationFrame(frame);
+  }
+  function stop() {
+    running = false;
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+  }
+
+  /* ---------- interaction ---------- */
+  function pos(e) {
+    var r = cv.getBoundingClientRect();
+    ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top;
+  }
+  cv.addEventListener("pointerdown", function (e) {
+    pos(e); ptr.on = true;
+    if (!reduce && shapes.length) { beginSwitch(cur + 1); auto(); }
+  }, { passive: true });
+  cv.addEventListener("pointermove", function (e) {
+    if (ptr.on || e.pointerType === "mouse") { pos(e); ptr.on = true; }
+  }, { passive: true });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(function (n) {
+    cv.addEventListener(n, function () { ptr.on = false; }, { passive: true });
+  });
+
+  /* ---------- boot ---------- */
+  function particleCount() {
+    var w = Math.min(window.innerWidth || 390, 520);
+    if (w < 360) return 1900;
+    if (w < 400) return 2300;
+    if (w < 460) return 2500;
+    return 2800;
+  }
+
+  function boot() {
+    size();
+    N = particleCount();
+    build();
+    if (reduce) {
+      for (var i = 0; i < 260; i++) step(0.12, i * 0.016);
+      draw(0);
+    } else {
+      start();
+    }
+  }
+
+  var fontsReady = (document.fonts && document.fonts.load)
+    ? Promise.race([
+        Promise.all([
+          document.fonts.load('italic 600 60px "Playfair Display"'),
+          document.fonts.load('700 16px "Cairo"'),
+          document.fonts.load('900 150px "Cairo"')
+        ]),
+        new Promise(function (res) { setTimeout(res, 1600); })
+      ]).catch(function () {})
+    : Promise.resolve();
+
+  auto();
+  fontsReady.then(function () { setTimeout(boot, 30); });
+
+  var rt = 0;
+  window.addEventListener("resize", function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () { size(); }, 140);
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { stop(); clearInterval(timer); }
+    else if (shapes.length && !reduce) { start(); auto(); }
+  });
+})();
+</script>
+</body>
+</html>
