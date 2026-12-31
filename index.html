@@ -256,7 +256,7 @@ Error generating stack: `+i.message+`
       <div class="nylOv" id="nylOv" hidden>
         <div class="nylCard">
           <button class="nylX" id="nylX" type="button" aria-label="إغلاق">✕</button>
-          <p class="nylHead">رسالة ليك 💌</p>
+          <p class="nylHead">رسالة ليكي 💌</p>
           <p class="nylIn" id="nylTxt"></p>
         </div>
       </div>
@@ -4981,7 +4981,8 @@ var n=0,iv=setInterval(function(){
     var nb=mkBalloon(b.i); nb.y=H+nb.r*2; balloons[b.i]=nb;
   }
   var letterText='هنا كلامك — ابعتلي الكلام وأنا أحطه في الرسالة 💌';
-  function letterOpen(){var ov=document.getElementById('nylOv');if(!ov)return;var t=document.getElementById('nylTxt');if(t)t.textContent=letterText;ov.hidden=false;}
+  function letterOpen(){var ov=document.getElementById('nylOv');if(!ov)return;var t=document.getElementById('nylTxt');
+    if(t)t.textContent=/ابعتلي/.test(letterText)?'الرسالة بتتكتب.. هتوصلك 12 بالليل 💌':letterText;ov.hidden=false;}
   function letterClose(){var ov=document.getElementById('nylOv');if(ov)ov.hidden=true;}
   function nyInfo(){var n=new Date(),y=n.getFullYear(),j1=new Date(y,0,1,0,0,0,0),since=n-j1;
     if(since>=0&&since<12*3600*1000)return{arrived:true,t:j1};
