@@ -67,6 +67,8 @@ font-family:inherit;font-size:1rem;cursor:pointer;transition:transform .25s}
 @media (prefers-reduced-motion:reduce){#lock.door-unlocking #door-wash,#lock.door-unlocking .door-panel,#lock.door-unlocking .door-back{animation:none}}
 </style>
 <style id="nyCss">
+#sec-ny{display:none}
+#sec-ny.nyOn{display:block}
 #sec-ny{margin-top:24px}
 #sec-ny .nycard{position:relative;overflow:hidden;border-radius:24px;background:#3d0511;border:1px solid rgba(255,214,150,.30);box-shadow:0 20px 46px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.05);min-height:372px;isolation:isolate}
 #sec-ny .nycard canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -238,6 +240,7 @@ Error generating stack: `+i.message+`
 </div>
 
 <div class="view" id="home">
+
 <section class="sec ny-full" id="sec-ny" aria-label="سنة جديدة 2027">
     <div class="nycard" id="nyCard">
       <canvas id="nyCanvas" aria-hidden="true"></canvas>
@@ -4738,6 +4741,11 @@ var n=0,iv=setInterval(function(){
 (function(){
   function boot(){
   var card=document.getElementById('nyCard'); if(!card||card.getAttribute('data-ny')==='1') return;
+  var nySimNow=(typeof window.nySim==='function')&&window.nySim();
+  var nd=new Date(), nyToday=nySimNow||(nd.getFullYear()===2027&&nd.getMonth()===0&&nd.getDate()===1);
+  var secEl=document.getElementById('sec-ny');
+  if(!nyToday){if(secEl)secEl.style.display='none';return}
+  if(secEl){secEl.classList.add('nyOn');secEl.style.display='block'}
   card.setAttribute('data-ny','1');
   try{
   var c=document.getElementById('nyCanvas'), g=c.getContext('2d');
@@ -5018,8 +5026,7 @@ var n=0,iv=setInterval(function(){
   if(lx2)lx2.addEventListener('click',function(e){e.stopPropagation();document.getElementById('nyLetterOv').hidden=true});
   var lov=document.getElementById('nyLetterOv');
   if(lov)lov.addEventListener('click',function(e){if(e.target===lov)lov.hidden=true});
-  (function(){var n=new Date();
-    var isNY=simNY||(n.getMonth()===0&&n.getDate()===1&&n.getHours()<12);
+  (function(){var isNY=simNY||nyToday;
     if(isNY)setTimeout(showLetter,1400);})();
   function ptrAt(e){var r=c.getBoundingClientRect();var x=(e.touches&&e.touches[0]?e.touches[0].clientX:e.clientX)-r.left,y=(e.touches&&e.touches[0]?e.touches[0].clientY:e.clientY)-r.top;ptr.x=x;ptr.y=y;ptr.t=Date.now();return{x:x,y:y}}
   card.addEventListener('pointermove',function(e){ptrAt(e)},{passive:true});
